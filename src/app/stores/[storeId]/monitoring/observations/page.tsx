@@ -3,13 +3,13 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { PageFallback } from "@/components/shell/page-fallback";
-import { EmptyState } from "@/components/ui/feedback";
-import { HistorySwitch } from "@/features/monitoring/monitoring-header";
-import { NoSchedules } from "@/features/monitoring/no-schedules";
-import { ObservationsTable } from "@/features/monitoring/observations-table";
-import { getStore, storeIds } from "@/services/core";
-import { listObservations, listSchedules } from "@/services/monitoring";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
+import { EmptyState } from "@/frontend/components/ui/feedback";
+import { HistorySwitch } from "@/frontend/features/monitoring/monitoring-header";
+import { NoSchedules } from "@/frontend/features/monitoring/no-schedules";
+import { ObservationsTable } from "@/frontend/features/monitoring/observations-table";
+import { getStore, storeIds } from "@/frontend/services/core";
+import { listObservations, listSchedules } from "@/frontend/services/monitoring";
 
 export const metadata: Metadata = { title: "History by prompt" };
 

@@ -1,15 +1,15 @@
 import { Suspense } from "react";
 
-import { PageFallback } from "@/components/shell/page-fallback";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { PageHeader } from "@/components/shell/page-header";
-import { DashboardView } from "@/features/stores/dashboard/dashboard-view";
-import { UntrackedDashboard } from "@/features/stores/local-website";
-import { isLocalWebsiteId } from "@/features/stores/website-model";
-import { getStore, storeIds } from "@/services/core";
-import { getDashboardData } from "@/services/dashboard";
+import { PageHeader } from "@/frontend/components/shell/page-header";
+import { DashboardView } from "@/frontend/features/stores/dashboard/dashboard-view";
+import { UntrackedDashboard } from "@/frontend/features/stores/local-website";
+import { isLocalWebsiteId } from "@/frontend/features/stores/website-model";
+import { getStore, storeIds } from "@/frontend/services/core";
+import { getDashboardData } from "@/frontend/services/dashboard";
 
 export const metadata: Metadata = { title: "Dashboard" };
 

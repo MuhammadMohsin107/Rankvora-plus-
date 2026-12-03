@@ -1,14 +1,14 @@
 import { Suspense } from "react";
 
-import { PageFallback } from "@/components/shell/page-fallback";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { PageHeader } from "@/components/shell/page-header";
-import { AuditWizard } from "@/features/audit/audit-wizard";
-import { AuditSetupBlocked } from "@/features/audit/setup-blocked";
-import { getWizardData } from "@/services/audit";
-import { storeIds } from "@/services/core";
+import { PageHeader } from "@/frontend/components/shell/page-header";
+import { AuditWizard } from "@/frontend/features/audit/audit-wizard";
+import { AuditSetupBlocked } from "@/frontend/features/audit/setup-blocked";
+import { getWizardData } from "@/frontend/services/audit";
+import { storeIds } from "@/frontend/services/core";
 
 export const metadata: Metadata = { title: "Start audit" };
 

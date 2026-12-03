@@ -2,9 +2,9 @@ import { Suspense } from "react";
 
 import type { Metadata } from "next";
 
-import { PageFallback } from "@/components/shell/page-fallback";
-import { FindingsView } from "@/features/audit/findings-view";
-import { auditParams, getAudit, getAuditFindings, listAuditTasks } from "@/services/audit";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
+import { FindingsView } from "@/frontend/features/audit/findings-view";
+import { auditParams, getAudit, getAuditFindings, listAuditTasks } from "@/frontend/services/audit";
 
 export const metadata: Metadata = { title: "Audit findings" };
 

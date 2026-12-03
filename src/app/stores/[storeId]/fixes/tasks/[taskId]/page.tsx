@@ -1,13 +1,13 @@
 import { Suspense } from "react";
 
-import { PageFallback } from "@/components/shell/page-fallback";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { LocalTaskView } from "@/features/fixes/local-task-view";
-import { TaskWorkspace } from "@/features/fixes/task-workspace";
-import { getStore, storeIds } from "@/services/core";
-import { getActor, getFixLinks, getTaskDetail, listFindingRows, listTaskSummaries, taskStaticParams } from "@/services/fixes";
+import { LocalTaskView } from "@/frontend/features/fixes/local-task-view";
+import { TaskWorkspace } from "@/frontend/features/fixes/task-workspace";
+import { getStore, storeIds } from "@/frontend/services/core";
+import { getActor, getFixLinks, getTaskDetail, listFindingRows, listTaskSummaries, taskStaticParams } from "@/frontend/services/fixes";
 
 export const metadata: Metadata = { title: "Fix task" };
 

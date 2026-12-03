@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-import { comparisonStaticParams } from "@/services/comparison";
+import { comparisonStaticParams } from "@/frontend/services/comparison";
 
 export async function generateStaticParams() {
   return comparisonStaticParams();

@@ -1,14 +1,14 @@
 import { Suspense } from "react";
 
-import { PageFallback } from "@/components/shell/page-fallback";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { PageHeader } from "@/components/shell/page-header";
-import { FixesHistory } from "@/features/fixes/fixes-history";
-import { FixesTabs } from "@/features/fixes/fixes-tabs";
-import { getStore, storeIds } from "@/services/core";
-import { getActor, listFindingRows, listSeededHistory, listTaskSummaries } from "@/services/fixes";
+import { PageHeader } from "@/frontend/components/shell/page-header";
+import { FixesHistory } from "@/frontend/features/fixes/fixes-history";
+import { FixesTabs } from "@/frontend/features/fixes/fixes-tabs";
+import { getStore, storeIds } from "@/frontend/services/core";
+import { getActor, listFindingRows, listSeededHistory, listTaskSummaries } from "@/frontend/services/fixes";
 
 export const metadata: Metadata = { title: "Fixes history" };
 

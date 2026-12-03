@@ -3,11 +3,11 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { PageFallback } from "@/components/shell/page-fallback";
-import { PageHeader } from "@/components/shell/page-header";
-import { ReportsView } from "@/features/reports/reports-view";
-import { getStore, storeIds } from "@/services/core";
-import { listReportRows, listReportSources } from "@/services/reports";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
+import { PageHeader } from "@/frontend/components/shell/page-header";
+import { ReportsView } from "@/frontend/features/reports/reports-view";
+import { getStore, storeIds } from "@/frontend/services/core";
+import { listReportRows, listReportSources } from "@/frontend/services/reports";
 
 export const metadata: Metadata = { title: "Reports" };
 

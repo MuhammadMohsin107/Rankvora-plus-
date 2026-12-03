@@ -1,4 +1,4 @@
-import { PageFallback } from "@/components/shell/page-fallback";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
 
 export default function Loading() {
   return <PageFallback />;

@@ -2,9 +2,9 @@ import { Suspense } from "react";
 
 import type { Metadata } from "next";
 
-import { PageFallback } from "@/components/shell/page-fallback";
-import { WebsiteView } from "@/features/audit/website-view";
-import { auditParams, getAudit, getWebsiteLane, listAudits } from "@/services/audit";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
+import { WebsiteView } from "@/frontend/features/audit/website-view";
+import { auditParams, getAudit, getWebsiteLane, listAudits } from "@/frontend/services/audit";
 
 export const metadata: Metadata = { title: "Website readiness" };
 

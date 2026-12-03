@@ -1,0 +1,27 @@
+// How this project looks in the VS Code Explorer. These settings change the view only:
+// hidden and grouped files stay on disk and work as before.
+{
+  "explorer.compactFolders": false,
+
+  // Related setup files sit under one main file. Click its arrow to see them.
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "explorer.fileNesting.patterns": {
+    "next.config.ts": "open-next.config.ts, wrangler.jsonc",
+    "package.json": "package-lock.json, .nvmrc, .gitignore",
+    "README.md": "AGENTS.md",
+    "tsconfig.json": "eslint.config.mjs, vitest.config.mts, .prettierrc, .prettierignore",
+  },
+
+  // Folders and files that tools create. Remove a line to show that item again.
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/.next": true,
+    "**/.next-*": true,
+    "**/.open-next": true,
+    "**/.wrangler": true,
+    "**/*.tsbuildinfo": true,
+    "next-env.d.ts": true,
+    ".claude": true,
+  },
+}

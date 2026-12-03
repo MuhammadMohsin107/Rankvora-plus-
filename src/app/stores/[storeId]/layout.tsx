@@ -1,10 +1,10 @@
 import { Suspense } from "react";
 
-import { PageFallback } from "@/components/shell/page-fallback";
-import { LocalWebsiteGate } from "@/features/stores/local-website";
-import { isLocalWebsiteId } from "@/features/stores/website-model";
-import { getStore, listChannels, storeIds } from "@/services/core";
-import { getOrgNotificationPrefs, listNotificationEvents } from "@/services/settings";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
+import { LocalWebsiteGate } from "@/frontend/features/stores/local-website";
+import { isLocalWebsiteId } from "@/frontend/features/stores/website-model";
+import { getStore, listChannels, storeIds } from "@/frontend/services/core";
+import { getOrgNotificationPrefs, listNotificationEvents } from "@/frontend/services/settings";
 import { notFound } from "next/navigation";
 
 // Cache Components: route params must be known at build time (or wrapped in Suspense).

@@ -1,7 +1,7 @@
 "use client";
 
-import { Button, ButtonLink } from "@/components/ui/button";
-import { ErrorState } from "@/components/ui/feedback";
+import { Button, ButtonLink } from "@/frontend/components/ui/button";
+import { ErrorState } from "@/frontend/components/ui/feedback";
 
 type ErrorProps = {
   error: unknown;

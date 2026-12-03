@@ -2,10 +2,10 @@ import { Suspense } from "react";
 
 import type { Metadata } from "next";
 
-import { PageFallback } from "@/components/shell/page-fallback";
-import { EditScheduleHeader } from "@/features/monitoring/schedule-detail";
-import { ScheduleForm } from "@/features/monitoring/schedule-form";
-import { scheduleParams } from "@/services/monitoring";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
+import { EditScheduleHeader } from "@/frontend/features/monitoring/schedule-detail";
+import { ScheduleForm } from "@/frontend/features/monitoring/schedule-form";
+import { scheduleParams } from "@/frontend/services/monitoring";
 
 export const metadata: Metadata = { title: "Edit schedule" };
 

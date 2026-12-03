@@ -6,6 +6,6 @@
     "plugins": [],
     "incremental": false
   },
-  "include": ["**/*.ts"],
+  "include": ["**/*.ts", "../../src/backend/db/cloudflare-env.d.ts"],
   "exclude": ["node_modules", ".wrangler"]
 }

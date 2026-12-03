@@ -4,18 +4,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { PageFallback } from "@/components/shell/page-fallback";
-import { PageHeader } from "@/components/shell/page-header";
-import { ButtonLink } from "@/components/ui/button";
-import { EmptyState } from "@/components/ui/feedback";
-import { Section } from "@/components/ui/card";
-import { AuditHistoryTable } from "@/features/audit/audit-history-table";
-import { RunningAudits, StartAuditAction } from "@/features/audit/audit-home";
-import { LaneCards } from "@/features/audit/lane-cards";
-import { AuditSetupBlocked } from "@/features/audit/setup-blocked";
-import { getStore, storeIds } from "@/services/core";
-import { listFindings } from "@/services/records";
-import { getLaneSummary, getWizardData, listAuditRows } from "@/services/audit";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
+import { PageHeader } from "@/frontend/components/shell/page-header";
+import { ButtonLink } from "@/frontend/components/ui/button";
+import { EmptyState } from "@/frontend/components/ui/feedback";
+import { Section } from "@/frontend/components/ui/card";
+import { AuditHistoryTable } from "@/frontend/features/audit/audit-history-table";
+import { RunningAudits, StartAuditAction } from "@/frontend/features/audit/audit-home";
+import { LaneCards } from "@/frontend/features/audit/lane-cards";
+import { AuditSetupBlocked } from "@/frontend/features/audit/setup-blocked";
+import { getStore, storeIds } from "@/frontend/services/core";
+import { listFindings } from "@/frontend/services/records";
+import { getLaneSummary, getWizardData, listAuditRows } from "@/frontend/services/audit";
 
 export const metadata: Metadata = { title: "Audits" };
 

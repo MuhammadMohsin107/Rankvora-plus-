@@ -1,12 +1,12 @@
 import { Suspense } from "react";
 
-import { PageFallback } from "@/components/shell/page-fallback";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { WebsiteSettings, type WebsiteSettingsData } from "@/features/stores/settings/website-settings";
-import { isLocalWebsiteId } from "@/features/stores/website-model";
-import { getStore, listChannels, listPromptsBase, listProducts, storeIds } from "@/services/core";
+import { WebsiteSettings, type WebsiteSettingsData } from "@/frontend/features/stores/settings/website-settings";
+import { isLocalWebsiteId } from "@/frontend/features/stores/website-model";
+import { getStore, listChannels, listPromptsBase, listProducts, storeIds } from "@/frontend/services/core";
 import {
   getBrandKnowledgeBase,
   getDomainRecord,
@@ -17,7 +17,7 @@ import {
   listNotificationEvents,
   listStoreActivity,
   listStoreCompetitors,
-} from "@/services/settings";
+} from "@/frontend/services/settings";
 
 export const metadata: Metadata = { title: "Website settings" };
 

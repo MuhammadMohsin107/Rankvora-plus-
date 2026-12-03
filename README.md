@@ -1,8 +1,12 @@
 # Rankvora Plus
 
 Next.js (App Router) + React + TypeScript + Tailwind CSS 4, deployed to Cloudflare Workers with OpenNext.
-The app is a frontend-only demo: demo data and simulated actions. There is no backend and no database; demo
-changes are saved in the browser.
+The screens are a demo: demo data and simulated actions, with changes saved in the browser. A backend
+(`src/backend`, Cloudflare D1) is being built and the screens do not use it yet. It has not been compiled
+or tested, and no real database exists.
+
+**Do not merge backend work into `main`** until real databases exist and the live demo has its own branch:
+`wrangler.jsonc` holds a placeholder database id, so a deploy would fail.
 
 ## Requirements
 
@@ -62,34 +66,32 @@ Cloudflare build. If the build image cannot provide the Node version in
 
 ## Project structure
 
+Frontend and backend live in this one project, in separate folders.
+
 ```
 src/
-  app/         routes and pages (website routes live under /stores/[storeId], shown to people as "Website")
-  components/  shell, shared UI and charts
-  features/    one folder per module: audit, fixes, monitoring, comparison, prompts, reports, settings, stores
-  services/    read demo data for the pages
-  demo/        demo records (consistent ids across modules)
-  demo-state/  browser-side state for simulated actions
-  lib/ types/  helpers and shared types
-docs/          design-system.md, ui-screen-inventory.md, feature-ownership.md
+  app/              pages and routes (Next.js needs this folder here); app/api/ is for backend API routes
+  frontend/         everything the screens use
+    components/     shell, shared UI and charts
+    features/       one folder per module: audit, fixes, monitoring, comparison, prompts, reports, settings, ...
+    services/       read demo data for the pages
+    demo/           demo records (consistent ids across modules)
+    demo-state/     browser-side state for simulated actions
+    lib/  types/    helpers and shared types
+  backend/          private backend code (API, rules, database); not used by the screens yet
+  shared/           used by both sides
+    domain/         rules
+    contracts/      data shapes
+workers/jobs/       second Worker for background work (placeholder, not deployed)
+migrations/         database setup (not applied to any real database yet)
+tests/              tests that sit outside src
+docs/frontend/      design system, screen inventory, feature ownership
+public/             static files and cache headers
 ```
 
-The UI is frontend only: demo data, simulated actions, no real AI provider, CMS or scheduler calls. See
-[docs/feature-ownership.md](docs/feature-ownership.md) for which screen owns which feature.
+`src/` holds only `app`, `backend`, `frontend` and `shared`; a test checks this. `npm run lint` fails on
+imports that cross the line between frontend, shared code and backend.
 
-### Backend folders (structure only, no backend features yet)
-
-Frontend and backend live in this one project, in separate folders. Each folder has a README with its rules,
-and `npm run lint` fails on imports that cross the line.
-
-```
-src/server/     backend code
-src/app/api/    API routes
-src/domain/     rules shared by screens and backend
-src/contracts/  data shapes shared by screens and backend
-workers/jobs/   second Worker for background work (placeholder, not deployed)
-migrations/     database changes
-tests/          tests that sit outside src
-```
-
-Plan: [docs/backend/backend-plan.md](docs/backend/backend-plan.md), section 4.
+The screens are frontend only for now: demo data, simulated actions, no real AI provider, CMS or scheduler calls. Website
+routes live under `/stores/[storeId]` and are shown to people as "Website". See
+[docs/frontend/feature-ownership.md](docs/frontend/feature-ownership.md) for which screen owns which feature.

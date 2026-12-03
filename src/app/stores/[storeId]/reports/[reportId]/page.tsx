@@ -3,10 +3,10 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { PageFallback } from "@/components/shell/page-fallback";
-import { ReportDetail } from "@/features/reports/report-detail";
-import { getStore } from "@/services/core";
-import { getGeneratingProgress, getReport, getReportDocument, getReportDocuments, reportDocumentKey, reportStaticParams } from "@/services/reports";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
+import { ReportDetail } from "@/frontend/features/reports/report-detail";
+import { getStore } from "@/frontend/services/core";
+import { getGeneratingProgress, getReport, getReportDocument, getReportDocuments, reportDocumentKey, reportStaticParams } from "@/frontend/services/reports";
 
 export const metadata: Metadata = { title: "Report" };
 

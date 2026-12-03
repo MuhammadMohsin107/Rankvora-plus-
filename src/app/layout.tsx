@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { AppShell } from "@/components/shell/app-shell";
-import { buildSearchIndex } from "@/components/shell/search-index";
-import { ToastProvider } from "@/components/ui/toast";
-import { DemoStateProvider } from "@/demo-state/provider";
-import { getCurrentUser, getOrganization, listAlertHeadlines, listStores } from "@/services/core";
+import { AppShell } from "@/frontend/components/shell/app-shell";
+import { buildSearchIndex } from "@/frontend/components/shell/search-index";
+import { ToastProvider } from "@/frontend/components/ui/toast";
+import { DemoStateProvider } from "@/frontend/demo-state/provider";
+import { getCurrentUser, getOrganization, listAlertHeadlines, listStores } from "@/frontend/services/core";
 import "./globals.css";
 
 const geistSans = Geist({

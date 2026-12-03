@@ -2,12 +2,12 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { PageFallback } from "@/components/shell/page-fallback";
-import { PageHeader } from "@/components/shell/page-header";
-import { NoHistory } from "@/features/comparison/no-history";
-import { NewComparisonWizard } from "@/features/comparison/wizard";
-import { getWizardData, listComparisons, wizardCatalog } from "@/services/comparison";
-import { getCurrentUser, getStore, listPromptGroups, listPromptsBase, storeIds } from "@/services/core";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
+import { PageHeader } from "@/frontend/components/shell/page-header";
+import { NoHistory } from "@/frontend/features/comparison/no-history";
+import { NewComparisonWizard } from "@/frontend/features/comparison/wizard";
+import { getWizardData, listComparisons, wizardCatalog } from "@/frontend/services/comparison";
+import { getCurrentUser, getStore, listPromptGroups, listPromptsBase, storeIds } from "@/frontend/services/core";
 
 export const metadata: Metadata = { title: "New comparison" };
 

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
-import { PageHeader } from "@/components/shell/page-header";
-import { AddWebsiteWizard } from "@/features/stores/wizard/add-website-wizard";
-import { listChannels, listStores } from "@/services/core";
-import { getBillingBase, getStoreSetupSample } from "@/services/settings";
+import { PageHeader } from "@/frontend/components/shell/page-header";
+import { AddWebsiteWizard } from "@/frontend/features/stores/wizard/add-website-wizard";
+import { listChannels, listStores } from "@/frontend/services/core";
+import { getBillingBase, getStoreSetupSample } from "@/frontend/services/settings";
 
 export const metadata: Metadata = { title: "Add website" };
 

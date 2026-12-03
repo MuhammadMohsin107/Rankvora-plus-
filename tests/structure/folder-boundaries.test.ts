@@ -1,12 +1,12 @@
+import { readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { ESLint } from "eslint";
 import { beforeAll, describe, expect, it } from "vitest";
 
-// Checks the frontend/backend import rules in eslint.config.mjs against example imports.
+// Checks the folder layout of src/ and the import rules in eslint.config.mjs.
 // The example files do not need to exist.
-const eslint = new ESLint({
-  cwd: fileURLToPath(new URL("../..", import.meta.url)),
-});
+const root = fileURLToPath(new URL("../..", import.meta.url));
+const eslint = new ESLint({ cwd: root });
 
 async function isBlocked(file: string, imported: string) {
   const [result] = await eslint.lintText(
@@ -17,47 +17,55 @@ async function isBlocked(file: string, imported: string) {
 }
 
 const blocked: [file: string, imported: string][] = [
-  ["src/features/x/a.ts", "@/server/modules/prompts"],
-  ["src/components/a.ts", "../server/db/client"],
-  ["src/lib/a.ts", "../../workers/jobs/src/index"],
-  ["src/demo-state/a.ts", "@/server/core/env"],
-  ["src/app/a.ts", "@/server/db/client"],
+  ["src/frontend/features/x/a.ts", "@/backend/modules/prompts"],
+  ["src/frontend/components/a.ts", "../../backend/db/client"],
+  ["src/frontend/lib/a.ts", "../../../workers/jobs/src/index"],
+  ["src/frontend/demo-state/a.ts", "@/backend/core/env"],
+  ["src/app/a.ts", "@/backend/db/client"],
   ["src/app/a.ts", "../../workers/jobs/src/index"],
-  ["src/server/modules/x/a.ts", "next/headers"],
-  ["src/server/modules/x/a.ts", "@/components/ui/card"],
-  ["src/server/modules/x/a.ts", "@/server/next/actor"],
-  ["src/server/modules/x/a.ts", "../../next/actor"],
-  ["src/server/next/a.ts", "@/features/prompts/text"],
-  ["src/domain/metrics/a.ts", "react"],
-  ["src/domain/metrics/a.ts", "next/navigation"],
-  ["src/domain/metrics/a.ts", "@/server/core/ids"],
-  ["src/contracts/a.ts", "@/features/prompts/text"],
-  ["src/contracts/a.ts", "@/server/db/client"],
-  ["workers/jobs/src/a.ts", "@/features/prompts/text"],
-  ["workers/jobs/src/a.ts", "../../../src/components/ui/card"],
-  ["workers/jobs/src/a.ts", "@/server/next/actor"],
+  ["src/backend/modules/x/a.ts", "next/headers"],
+  ["src/backend/modules/x/a.ts", "@/frontend/components/ui/card"],
+  ["src/backend/modules/x/a.ts", "@/backend/next/actor"],
+  ["src/backend/modules/x/a.ts", "../../next/actor"],
+  ["src/backend/next/a.ts", "@/frontend/features/prompts/text"],
+  ["src/shared/domain/metrics/a.ts", "react"],
+  ["src/shared/domain/metrics/a.ts", "next/navigation"],
+  ["src/shared/domain/metrics/a.ts", "@/backend/core/ids"],
+  ["src/shared/contracts/a.ts", "@/frontend/features/prompts/text"],
+  ["src/shared/contracts/a.ts", "@/backend/db/client"],
+  ["workers/jobs/src/a.ts", "@/frontend/features/prompts/text"],
+  ["workers/jobs/src/a.ts", "../../../src/frontend/components/ui/card"],
+  ["workers/jobs/src/a.ts", "@/backend/next/actor"],
   ["workers/jobs/src/a.ts", "next/server"],
 ];
 
 const allowed: [file: string, imported: string][] = [
-  ["src/features/x/a.ts", "@/domain/metrics"],
-  ["src/features/x/a.ts", "@/contracts/prompts"],
-  ["src/features/x/a.ts", "react-dom/server"],
-  ["src/app/a.ts", "@/server/next/loaders"],
-  ["src/app/api/v1/prompts/route.ts", "@/server/http/handler"],
-  ["src/server/next/a.ts", "next/headers"],
-  ["src/server/modules/x/a.ts", "@/server/db/client"],
-  ["src/server/modules/x/a.ts", "@/domain/metrics"],
-  ["src/domain/metrics/a.ts", "@/domain/status"],
-  ["src/contracts/a.ts", "@/domain/status"],
-  ["workers/jobs/src/a.ts", "@/server/modules/runs"],
-  ["workers/jobs/src/a.ts", "@/domain/metrics"],
+  ["src/frontend/features/x/a.ts", "@/shared/domain/metrics"],
+  ["src/frontend/features/x/a.ts", "@/shared/contracts/prompts"],
+  ["src/frontend/features/x/a.ts", "react-dom/server"],
+  ["src/app/a.ts", "@/frontend/features/prompts/text"],
+  ["src/app/a.ts", "@/backend/next/loaders"],
+  ["src/app/api/v1/prompts/route.ts", "@/backend/http/handler"],
+  ["src/backend/next/a.ts", "next/headers"],
+  ["src/backend/modules/x/a.ts", "@/backend/db/client"],
+  ["src/backend/modules/x/a.ts", "@/shared/domain/metrics"],
+  ["src/shared/domain/metrics/a.ts", "@/shared/domain/status"],
+  ["src/shared/contracts/a.ts", "@/shared/domain/status"],
+  ["workers/jobs/src/a.ts", "@/backend/modules/runs"],
+  ["workers/jobs/src/a.ts", "@/shared/domain/metrics"],
 ];
+
+describe("folder layout", () => {
+  it("keeps src/ to its four top folders", () => {
+    const folders = readdirSync(new URL("../../src", import.meta.url)).sort();
+    expect(folders).toEqual(["app", "backend", "frontend", "shared"]);
+  });
+});
 
 describe("frontend and backend folder boundaries", () => {
   // The first lint loads the whole ESLint setup. On a cold start that can pass the normal test time limit.
   beforeAll(async () => {
-    await isBlocked("src/features/x/a.ts", "@/domain/metrics");
+    await isBlocked("src/frontend/features/x/a.ts", "@/shared/domain/metrics");
   }, 120_000);
 
   it.each(blocked)("blocks %s from importing %s", async (file, imported) => {

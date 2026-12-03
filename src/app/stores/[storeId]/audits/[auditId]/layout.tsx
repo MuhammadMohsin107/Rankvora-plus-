@@ -1,11 +1,11 @@
 import { Suspense } from "react";
 
-import { PageFallback } from "@/components/shell/page-fallback";
-import { AuditHeader } from "@/features/audit/audit-header";
-import { LocalAuditShell } from "@/features/audit/local-audit-shell";
-import { channelLabel } from "@/lib/labels";
-import { auditParams, getAudit, getAuditBasis, getAuditFindings, getExtraAuditRow, listAuditRows } from "@/services/audit";
-import { listStoreChannels } from "@/services/core";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
+import { AuditHeader } from "@/frontend/features/audit/audit-header";
+import { LocalAuditShell } from "@/frontend/features/audit/local-audit-shell";
+import { channelLabel } from "@/frontend/lib/labels";
+import { auditParams, getAudit, getAuditBasis, getAuditFindings, getExtraAuditRow, listAuditRows } from "@/frontend/services/audit";
+import { listStoreChannels } from "@/frontend/services/core";
 
 export async function generateStaticParams() {
   return auditParams();

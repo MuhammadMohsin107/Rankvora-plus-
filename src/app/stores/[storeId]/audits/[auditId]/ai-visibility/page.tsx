@@ -2,9 +2,9 @@ import { Suspense } from "react";
 
 import type { Metadata } from "next";
 
-import { PageFallback } from "@/components/shell/page-fallback";
-import { AiVisibilityView } from "@/features/audit/ai-visibility-view";
-import { auditParams, getAiLane, getAudit, getAuditFindings } from "@/services/audit";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
+import { AiVisibilityView } from "@/frontend/features/audit/ai-visibility-view";
+import { auditParams, getAiLane, getAudit, getAuditFindings } from "@/frontend/services/audit";
 
 export const metadata: Metadata = { title: "AI visibility" };
 

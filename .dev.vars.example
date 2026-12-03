@@ -1,0 +1,25 @@
+# Backend settings. Locally, put these in .dev.vars (ignored by Git). In production, set secrets with
+# `npx wrangler secret put NAME`. Never commit real values, and never put them in a .env file: the
+# Cloudflare build copies .env files into the Worker.
+
+# Required. At least 32 random characters. Signs sessions and encrypts two-factor secrets.
+# Generate one:  node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"
+BETTER_AUTH_SECRET=
+
+# Required. Public address of the app, used in emailed links and origin checks.
+# Local: http://localhost:3000
+APP_URL=
+
+# Required for sign-up, password reset and invitations: resend | cloudflare | console
+#   resend      needs RESEND_API_KEY and MAIL_FROM
+#   cloudflare  needs a `send_email` binding named EMAIL in wrangler.jsonc, and MAIL_FROM
+#   console     prints emails to the terminal; refused unless APP_URL is localhost
+MAIL_TRANSPORT=
+MAIL_FROM=
+RESEND_API_KEY=
+
+# Optional. Your address for support messages and plan change requests. Without it they are only stored.
+SUPPORT_EMAIL=
+
+# The OpenAI key is not set here. When AI runs are built, only the Jobs Worker gets it
+# (workers/jobs/.dev.vars locally).

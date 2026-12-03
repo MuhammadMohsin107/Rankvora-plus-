@@ -2,11 +2,11 @@ import { Suspense } from "react";
 
 import type { Metadata } from "next";
 
-import { PageFallback } from "@/components/shell/page-fallback";
-import { ReportView } from "@/features/audit/report-view";
-import { DEMO_NOW } from "@/lib/format";
-import { getStore } from "@/services/core";
-import { auditParams, getAiLane, getAudit, getAuditFindings, getWebsiteLane, listAuditTasks } from "@/services/audit";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
+import { ReportView } from "@/frontend/features/audit/report-view";
+import { DEMO_NOW } from "@/frontend/lib/format";
+import { getStore } from "@/frontend/services/core";
+import { auditParams, getAiLane, getAudit, getAuditFindings, getWebsiteLane, listAuditTasks } from "@/frontend/services/audit";
 
 export const metadata: Metadata = { title: "Audit report" };
 

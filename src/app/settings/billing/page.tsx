@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
-import { DemoBadge } from "@/components/ui/demo";
-import { BillingView } from "@/features/settings/billing-view";
-import { PageHeader } from "@/components/shell/page-header";
-import { getOrganization, listStores } from "@/services/core";
-import { getBillingBase, listPromptCountRows } from "@/services/settings";
+import { DemoBadge } from "@/frontend/components/ui/demo";
+import { BillingView } from "@/frontend/features/settings/billing-view";
+import { PageHeader } from "@/frontend/components/shell/page-header";
+import { getOrganization, listStores } from "@/frontend/services/core";
+import { getBillingBase, listPromptCountRows } from "@/frontend/services/settings";
 
 export const metadata: Metadata = { title: "Billing" };
 

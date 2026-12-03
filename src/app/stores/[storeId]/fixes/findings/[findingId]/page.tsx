@@ -1,13 +1,13 @@
 import { Suspense } from "react";
 
-import { PageFallback } from "@/components/shell/page-fallback";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { FindingDetail } from "@/features/fixes/finding-detail";
-import { LocalFindingView } from "@/features/fixes/local-finding-view";
-import { getStore, storeIds } from "@/services/core";
-import { findingStaticParams, getActor, getFindingDetail, listFindingRows, listTaskSummaries } from "@/services/fixes";
+import { FindingDetail } from "@/frontend/features/fixes/finding-detail";
+import { LocalFindingView } from "@/frontend/features/fixes/local-finding-view";
+import { getStore, storeIds } from "@/frontend/services/core";
+import { findingStaticParams, getActor, getFindingDetail, listFindingRows, listTaskSummaries } from "@/frontend/services/fixes";
 
 export const metadata: Metadata = { title: "Finding" };
 

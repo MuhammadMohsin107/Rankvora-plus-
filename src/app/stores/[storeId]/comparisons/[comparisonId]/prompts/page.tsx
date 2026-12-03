@@ -2,11 +2,11 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { PageFallback } from "@/components/shell/page-fallback";
-import { NotComputed } from "@/features/comparison/compatibility";
-import { leftOutRows } from "@/features/comparison/left-out-rows";
-import { PromptsView } from "@/features/comparison/prompts-view";
-import { comparisonStaticParams, engineContext, getComparisonDetail, getPromptRows } from "@/services/comparison";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
+import { NotComputed } from "@/frontend/features/comparison/compatibility";
+import { leftOutRows } from "@/frontend/features/comparison/left-out-rows";
+import { PromptsView } from "@/frontend/features/comparison/prompts-view";
+import { comparisonStaticParams, engineContext, getComparisonDetail, getPromptRows } from "@/frontend/services/comparison";
 
 export const metadata: Metadata = { title: "Comparison prompts" };
 

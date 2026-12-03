@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
-import { PageHeader } from "@/components/shell/page-header";
-import { WebsitesView } from "@/features/stores/websites-view";
-import { listAlertHeadlines, listStores } from "@/services/core";
-import { listWebsiteTasks } from "@/services/dashboard";
+import { PageHeader } from "@/frontend/components/shell/page-header";
+import { WebsitesView } from "@/frontend/features/stores/websites-view";
+import { listAlertHeadlines, listStores } from "@/frontend/services/core";
+import { listWebsiteTasks } from "@/frontend/services/dashboard";
 
 export const metadata: Metadata = { title: "Websites & Brands" };
 

@@ -3,16 +3,16 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardBody, CardHeader } from "@/components/ui/card";
-import { EmptyState } from "@/components/ui/feedback";
-import { Field, Input, SearchField, Select, Textarea } from "@/components/ui/form";
-import { ErrorSummary } from "@/components/ui/error-summary";
-import { Icon } from "@/components/ui/icon";
-import { useToast } from "@/components/ui/toast";
-import { simulatedToast } from "@/demo-state";
-import { cn } from "@/lib/cn";
+import { Badge } from "@/frontend/components/ui/badge";
+import { Button } from "@/frontend/components/ui/button";
+import { Card, CardBody, CardHeader } from "@/frontend/components/ui/card";
+import { EmptyState } from "@/frontend/components/ui/feedback";
+import { Field, Input, SearchField, Select, Textarea } from "@/frontend/components/ui/form";
+import { ErrorSummary } from "@/frontend/components/ui/error-summary";
+import { Icon } from "@/frontend/components/ui/icon";
+import { useToast } from "@/frontend/components/ui/toast";
+import { simulatedToast } from "@/frontend/demo-state";
+import { cn } from "@/frontend/lib/cn";
 
 type Faq = { id: string; question: string; answer: string };
 

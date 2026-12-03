@@ -1,14 +1,14 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 
-import { PageFallback } from "@/components/shell/page-fallback";
-import { COMPARISON_LIMITATIONS, METHODOLOGY } from "@/demo/comparison";
-import { ComparisonHeader } from "@/features/comparison/comparison-header";
-import { buildExportBundle } from "@/features/comparison/export";
-import { formatDate, formatShortDate } from "@/lib/format";
-import { STATUS } from "@/lib/status";
-import { comparisonStaticParams, getComparisonDetail } from "@/services/comparison";
-import { getStore } from "@/services/core";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
+import { COMPARISON_LIMITATIONS, METHODOLOGY } from "@/frontend/demo/comparison";
+import { ComparisonHeader } from "@/frontend/features/comparison/comparison-header";
+import { buildExportBundle } from "@/frontend/features/comparison/export";
+import { formatDate, formatShortDate } from "@/frontend/lib/format";
+import { STATUS } from "@/frontend/lib/status";
+import { comparisonStaticParams, getComparisonDetail } from "@/frontend/services/comparison";
+import { getStore } from "@/frontend/services/core";
 
 export async function generateStaticParams() {
   return comparisonStaticParams();

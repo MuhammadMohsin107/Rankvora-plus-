@@ -1,12 +1,12 @@
 import { Suspense } from "react";
 
-import { PageFallback } from "@/components/shell/page-fallback";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
 import type { Metadata } from "next";
 
-import { PageHeader } from "@/components/shell/page-header";
-import { CreatePrompt } from "@/features/prompts/create-prompt";
-import { storeIds } from "@/services/core";
-import { getNewPromptData } from "@/services/prompts";
+import { PageHeader } from "@/frontend/components/shell/page-header";
+import { CreatePrompt } from "@/frontend/features/prompts/create-prompt";
+import { storeIds } from "@/frontend/services/core";
+import { getNewPromptData } from "@/frontend/services/prompts";
 
 export const metadata: Metadata = { title: "New prompt" };
 

@@ -2,9 +2,9 @@ import { Suspense } from "react";
 
 import type { Metadata } from "next";
 
-import { PageFallback } from "@/components/shell/page-fallback";
-import { RunDetailView } from "@/features/monitoring/run-detail-view";
-import { getRunDetail, runParams } from "@/services/monitoring";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
+import { RunDetailView } from "@/frontend/features/monitoring/run-detail-view";
+import { getRunDetail, runParams } from "@/frontend/services/monitoring";
 
 export const metadata: Metadata = { title: "Run" };
 

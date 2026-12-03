@@ -13,30 +13,23 @@ const boundary = (files, ...patterns) => ({
   rules: { "no-restricted-imports": ["error", { patterns }] },
 });
 
-const screenFolders = [
-  "app",
-  "features",
-  "components",
-  "services",
-  "demo",
-  "demo-state",
-];
+const screenFolders = ["app", "frontend"];
 const framework = "^(react|react-dom|next)(/|$)";
 
-const serverBans = [
+const backendBans = [
   ban(
     into(...screenFolders),
-    "Backend code must not import screens or demo data.",
+    "Backend code must not import pages or frontend code.",
   ),
   ban(into("workers"), "Shared backend code must not import the Jobs Worker."),
 ];
 const sharedBans = [
   ban(
     into(...screenFolders),
-    "Shared code must not import screens or demo data.",
+    "Shared code must not import pages or frontend code.",
   ),
   ban(
-    into("server", "workers"),
+    into("backend", "workers"),
     "Shared code reaches the browser, so it must not import backend code.",
   ),
   ban(framework, "Shared code must not depend on React or Next.js."),
@@ -44,42 +37,42 @@ const sharedBans = [
 
 const folderBoundaries = [
   boundary(
-    ["src/{components,features,services,demo,demo-state,lib,types}/**"],
+    ["src/frontend/**"],
     ban(
-      into("server", "workers"),
-      "Screens must not import backend code. Share rules in src/domain and data shapes in src/contracts.",
+      into("backend", "workers"),
+      "Frontend code must not import backend code. Share rules and data shapes in src/shared.",
     ),
   ),
   boundary(
     ["src/app/**"],
     ban(into("workers"), "The web app must not import the Jobs Worker."),
     ban(
-      into("server/db"),
-      "Reach the database through src/server/next or src/server/modules.",
+      into("backend/db"),
+      "Reach the database through src/backend/next or src/backend/modules.",
     ),
   ),
   boundary(
-    ["src/server/**"],
-    ...serverBans,
-    ban("^next(/|$)", "Only src/server/next may import Next.js."),
+    ["src/backend/**"],
+    ...backendBans,
+    ban("^next(/|$)", "Only src/backend/next may import Next.js."),
     ban(
-      "^(@/server/next|(\\.\\.?/)+(.*/)?next)(/|$)",
-      "Jobs has no Next.js, so only the web app may import src/server/next.",
+      "^(@/backend/next|(\\.\\.?/)+(.*/)?next)(/|$)",
+      "Jobs has no Next.js, so only the web app may import src/backend/next.",
     ),
   ),
-  // Must come after the src/server rule: it replaces it for this folder.
-  boundary(["src/server/next/**"], ...serverBans),
-  boundary(["src/domain/**", "src/contracts/**"], ...sharedBans),
+  // Must come after the src/backend rule: it replaces it for this folder.
+  boundary(["src/backend/next/**"], ...backendBans),
+  boundary(["src/shared/**"], ...sharedBans),
   boundary(
     ["workers/**"],
     ban(
       into(...screenFolders),
-      "The Jobs Worker must not import screens or demo data.",
+      "The Jobs Worker must not import pages or frontend code.",
     ),
     ban(framework, "The Jobs Worker has no React or Next.js."),
     ban(
-      into("server/next"),
-      "src/server/next needs Next.js, which the Jobs Worker does not have.",
+      into("backend/next"),
+      "src/backend/next needs Next.js, which the Jobs Worker does not have.",
     ),
   ),
 ];

@@ -3,10 +3,10 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { PageFallback } from "@/components/shell/page-fallback";
-import { AlertsInbox } from "@/features/monitoring/alerts-inbox";
-import { getStore, storeIds } from "@/services/core";
-import { listEvents } from "@/services/monitoring";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
+import { AlertsInbox } from "@/frontend/features/monitoring/alerts-inbox";
+import { getStore, storeIds } from "@/frontend/services/core";
+import { listEvents } from "@/frontend/services/monitoring";
 
 export const metadata: Metadata = { title: "Alerts" };
 

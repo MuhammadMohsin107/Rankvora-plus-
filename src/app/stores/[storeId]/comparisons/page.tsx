@@ -2,15 +2,15 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { PageFallback } from "@/components/shell/page-fallback";
-import { HeaderAction } from "@/components/shell/page-chrome";
-import { PageHeader } from "@/components/shell/page-header";
-import { ButtonLink } from "@/components/ui/button";
-import { ComparisonsTable } from "@/features/comparison/comparisons-table";
-import { aggregateCsv } from "@/features/comparison/export";
-import { NoHistory } from "@/features/comparison/no-history";
-import { getComparisonDetail, listComparisons, listSnapshots } from "@/services/comparison";
-import { getStore, storeIds } from "@/services/core";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
+import { HeaderAction } from "@/frontend/components/shell/page-chrome";
+import { PageHeader } from "@/frontend/components/shell/page-header";
+import { ButtonLink } from "@/frontend/components/ui/button";
+import { ComparisonsTable } from "@/frontend/features/comparison/comparisons-table";
+import { aggregateCsv } from "@/frontend/features/comparison/export";
+import { NoHistory } from "@/frontend/features/comparison/no-history";
+import { getComparisonDetail, listComparisons, listSnapshots } from "@/frontend/services/comparison";
+import { getStore, storeIds } from "@/frontend/services/core";
 
 export const metadata: Metadata = { title: "Comparisons" };
 

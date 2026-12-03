@@ -2,12 +2,12 @@ import { Suspense } from "react";
 
 import type { Metadata } from "next";
 
-import { PageFallback } from "@/components/shell/page-fallback";
-import { OverviewView } from "@/features/audit/overview-view";
-import { SeededProgress } from "@/features/audit/seeded-progress";
-import { channelLabel } from "@/lib/labels";
-import { auditParams, getAudit, getLaneSummary, listAuditRows } from "@/services/audit";
-import { listStoreChannels } from "@/services/core";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
+import { OverviewView } from "@/frontend/features/audit/overview-view";
+import { SeededProgress } from "@/frontend/features/audit/seeded-progress";
+import { channelLabel } from "@/frontend/lib/labels";
+import { auditParams, getAudit, getLaneSummary, listAuditRows } from "@/frontend/services/audit";
+import { listStoreChannels } from "@/frontend/services/core";
 
 export const metadata: Metadata = { title: "Audit overview" };
 

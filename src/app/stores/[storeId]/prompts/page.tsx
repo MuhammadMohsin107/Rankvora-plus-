@@ -1,11 +1,11 @@
 import { Suspense } from "react";
 
-import { PageFallback } from "@/components/shell/page-fallback";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
 import type { Metadata } from "next";
 
-import { PromptLibrary } from "@/features/prompts/prompt-library";
-import { storeIds } from "@/services/core";
-import { getLibrary } from "@/services/prompts";
+import { PromptLibrary } from "@/frontend/features/prompts/prompt-library";
+import { storeIds } from "@/frontend/services/core";
+import { getLibrary } from "@/frontend/services/prompts";
 
 export const metadata: Metadata = { title: "Prompt Library" };
 

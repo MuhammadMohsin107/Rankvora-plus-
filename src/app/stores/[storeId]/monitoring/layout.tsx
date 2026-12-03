@@ -2,11 +2,11 @@ import { Suspense } from "react";
 
 import { notFound } from "next/navigation";
 
-import { PageFallback } from "@/components/shell/page-fallback";
-import { MonitoringHeader } from "@/features/monitoring/monitoring-header";
-import { RunNowHost } from "@/features/monitoring/run-now-dialog";
-import { MonitoringProvider } from "@/features/monitoring/state";
-import { getMonitoringShell } from "@/services/monitoring";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
+import { MonitoringHeader } from "@/frontend/features/monitoring/monitoring-header";
+import { RunNowHost } from "@/frontend/features/monitoring/run-now-dialog";
+import { MonitoringProvider } from "@/frontend/features/monitoring/state";
+import { getMonitoringShell } from "@/frontend/services/monitoring";
 
 async function MonitoringLayoutContent({ children, params }: LayoutProps<"/stores/[storeId]/monitoring">) {
   const { storeId } = await params;

@@ -2,9 +2,9 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { PageFallback } from "@/components/shell/page-fallback";
-import { BreakdownsView } from "@/features/comparison/breakdowns-view";
-import { comparisonStaticParams, getComparisonDetail } from "@/services/comparison";
+import { PageFallback } from "@/frontend/components/shell/page-fallback";
+import { BreakdownsView } from "@/frontend/features/comparison/breakdowns-view";
+import { comparisonStaticParams, getComparisonDetail } from "@/frontend/services/comparison";
 
 export const metadata: Metadata = { title: "Comparison breakdowns" };
 

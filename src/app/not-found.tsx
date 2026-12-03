@@ -1,5 +1,5 @@
-import { ButtonLink } from "@/components/ui/button";
-import { EmptyState } from "@/components/ui/feedback";
+import { ButtonLink } from "@/frontend/components/ui/button";
+import { EmptyState } from "@/frontend/components/ui/feedback";
 
 export default function NotFound() {
   return (

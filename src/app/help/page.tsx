@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { PageHeader } from "@/components/shell/page-header";
+import { PageHeader } from "@/frontend/components/shell/page-header";
 
 import { HelpCenter } from "./help-center";
 

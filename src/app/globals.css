@@ -44,17 +44,17 @@
   --p-blue-700: #2b64bd;
 
   /* ---------- 2. semantic ---------- */
-  --canvas: var(--p-neutral-50);
+  --canvas: #f4f6fb;
   /* sidebar: a step deeper than the page so navigation reads as its own surface */
-  --sidebar: var(--p-neutral-75);
+  --sidebar: #edf0f7;
   --sidebar-fg: var(--p-neutral-950);
-  --sidebar-fg-muted: #586075; /* 5.3:1 on --sidebar */
+  --sidebar-fg-muted: #555e73; /* >= 5.3:1 on --sidebar */
   --surface: var(--p-neutral-0);
-  --surface-2: var(--p-neutral-25);
-  --surface-3: #edeff5; /* tracks, fills, skeleton */
-  --line: var(--p-neutral-150);
-  --line-soft: var(--p-neutral-100);
-  --line-strong: var(--p-neutral-200); /* control borders */
+  --surface-2: #f8f9fd;
+  --surface-3: #eef1f7; /* tracks, fills, skeleton */
+  --line: #e4e7f0;
+  --line-soft: #eef0f6;
+  --line-strong: #cfd5e3; /* control borders */
 
   --fg: var(--p-neutral-950);
   --fg-muted: var(--p-neutral-600); /* 6.22:1 on surface, 5.41:1 on surface-3 */
@@ -96,13 +96,13 @@
   --series-other: #898781;
   --grid: #ebedf3;
 
-  --elev-card: 0 1px 2px rgb(23 25 35 / 0.04);
-  --elev-pop: 0 12px 32px -8px rgb(23 25 35 / 0.16), 0 2px 6px rgb(23 25 35 / 0.05);
+  --elev-card: 0 1px 2px rgb(23 25 35 / 0.04), 0 4px 12px -2px rgb(23 25 35 / 0.03);
+  --elev-pop: 0 16px 36px -10px rgb(23 25 35 / 0.14), 0 4px 12px -2px rgb(23 25 35 / 0.06);
   --scrim: rgb(23 25 35 / 0.42);
 
   --ease: cubic-bezier(0.2, 0, 0, 1);
-  --dur-fast: 120ms;
-  --dur: 180ms;
+  --dur-fast: 140ms;
+  --dur: 200ms;
 
   /* ---------- 3. component ---------- */
   --control-h: 36px; /* input, select */
@@ -111,10 +111,10 @@
   --btn-h: 32px;
   --btn-h-sm: 28px;
   --btn-h-lg: 36px;
-  --card-pad: 16px;
-  --radius-card: 12px;
-  --radius-control: 8px;
-  --sidebar-w: 232px;
+  --card-pad: 18px;
+  --radius-card: 14px;
+  --radius-control: 9px;
+  --sidebar-w: 236px;
   --header-h: 56px;
   --page-pad: 16px;
   --target-min: 24px; /* smallest pointer target (WCAG 2.2 AA 2.5.8). Not tied to the spacing step. */
@@ -138,16 +138,16 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --canvas: #0a0e16;
-  --sidebar: #0e1522;
+  --canvas: #080c14;
+  --sidebar: #0c121f;
   --sidebar-fg: #e8ecf4;
   --sidebar-fg-muted: #aab4c6;
-  --surface: #111724;
-  --surface-2: #172032;
-  --surface-3: #1e293d;
-  --line: #232f45;
-  --line-soft: #1b2539;
-  --line-strong: #364563;
+  --surface: #111827;
+  --surface-2: #161f32;
+  --surface-3: #1d283f;
+  --line: #212e45;
+  --line-soft: #192438;
+  --line-strong: #324363;
 
   --fg: #e8ecf4;
   --fg-muted: #aab4c6;
@@ -246,8 +246,8 @@
   --color-grid: var(--grid);
 
   /* literal copies of the component tokens in :root (a self-referencing var would be invalid): keep in sync */
-  --radius-control: 8px;
-  --radius-card: 12px;
+  --radius-control: 9px;
+  --radius-card: 14px;
 
   --shadow-card: var(--elev-card);
   --shadow-pop: var(--elev-pop);
@@ -437,4 +437,115 @@ dialog[open].ui-drawer {
 .ui-scroll {
   scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent;
+}
+
+/* ---------- Modern ambient backdrop, glass, and live motion ---------- */
+@keyframes rv-aura-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, -2%, 0) scale(1.06);
+  }
+}
+
+@keyframes rv-aura-drift-alt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-2.5%, 2%, 0) scale(1.05);
+  }
+}
+
+@keyframes rv-pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  75%, 100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes rv-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rv-fade-up {
+  animation: rv-fade-up 240ms var(--ease) both;
+}
+
+.rv-live-dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rv-live-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: rv-pulse-ring 2s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+
+.rv-ambient-orb-1 {
+  background: radial-gradient(circle at center, rgb(81 69 216 / 0.085) 0%, rgb(81 69 216 / 0) 70%);
+  animation: rv-aura-drift 20s ease-in-out infinite;
+}
+
+.rv-ambient-orb-2 {
+  background: radial-gradient(circle at center, rgb(57 121 216 / 0.07) 0%, rgb(57 121 216 / 0) 70%);
+  animation: rv-aura-drift-alt 24s ease-in-out infinite;
+}
+
+:root[data-theme="dark"] .rv-ambient-orb-1 {
+  background: radial-gradient(circle at center, rgb(143 151 255 / 0.14) 0%, rgb(143 151 255 / 0) 70%);
+}
+
+:root[data-theme="dark"] .rv-ambient-orb-2 {
+  background: radial-gradient(circle at center, rgb(92 194 238 / 0.11) 0%, rgb(92 194 238 / 0) 70%);
+}
+
+.rv-dot-grid {
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.rv-hero-surface {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+}
+
+.rv-hero-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(600px circle at 92% 0%, rgb(81 69 216 / 0.07), transparent 60%);
+}
+
+:root[data-theme="dark"] .rv-hero-surface::before {
+  background: radial-gradient(600px circle at 92% 0%, rgb(143 151 255 / 0.12), transparent 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv-ambient-orb-1,
+  .rv-ambient-orb-2,
+  .rv-live-dot::before,
+  .rv-fade-up {
+    animation: none !important;
+  }
 }

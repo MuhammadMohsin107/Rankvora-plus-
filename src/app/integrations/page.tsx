@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
-import { PageHeader } from "@/components/shell/page-header";
-import { DemoBadge } from "@/components/ui/demo";
-import { ProvidersView } from "@/features/settings/providers-view";
-import { listProviderConnections } from "@/services/settings";
+import { PageHeader } from "@/frontend/components/shell/page-header";
+import { DemoBadge } from "@/frontend/components/ui/demo";
+import { ProvidersView } from "@/frontend/features/settings/providers-view";
+import { listProviderConnections } from "@/frontend/services/settings";
 
 export const metadata: Metadata = { title: "Integrations" };
 
